@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ving.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.ving.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        // Redmi Pad 2 (Helio G100-Ultra) เป็น 64-bit
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // FFmpegKit (community fork, มี libvorbis + firequalizer + atempo + astats)
+    // ถ้า resolve ไม่ได้ ลองเปลี่ยนเป็น 6.0.3 หรือ 7.1.6
+    implementation 'dev.ffmpegkit-maintained:ffmpeg-kit-audio:8.1.7'
+    // ไลบรารีนี้ไม่ได้ดึง smart-exception มาให้เอง ต้องใส่เพิ่ม (ไม่งั้น NoClassDefFoundError)
+    implementation 'com.arthenica:smart-exception-java:0.2.1'
+    implementation 'com.arthenica:smart-exception-common:0.2.1'
+}
